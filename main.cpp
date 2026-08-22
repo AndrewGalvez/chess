@@ -312,6 +312,16 @@ int main() {
       if (anim.frame == 50 || IsMouseButtonPressed(MOUSE_BUTTON_RIGHT)) {
         animating = false;
         board[anim.end.y][anim.end.x] = anim.piece;
+        if (std::abs(board[anim.end.y][anim.end.x]) == 1) // promotion
+        {
+          int piece = board[anim.end.y][anim.end.x];
+          if (piece > 0) {
+            if (anim.end.y == 0)
+              board[anim.end.y][anim.end.x] = 5;
+          } else if (anim.end.y == 7) {
+            board[anim.end.y][anim.end.x] = -5;
+          }
+        }
         if (isCheckMate(board, true)) {
           white_winner = false;
           game_over = true;
